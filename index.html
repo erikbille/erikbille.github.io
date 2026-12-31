@@ -20,7 +20,7 @@ svg{display:block;width:100%;height:max(clamp(170px,36svh,380px),26vw)}
 <path fill="#12293a" d="M0 326 160 300 330 328 500 304 700 334 880 302 1050 326 1200 308V360H0z"/></svg>
 <script>
 // Written once a week by the bille-now Worker. If it is missing or stale, the list stays hidden.
-fetch("https://now.bille.tech/coffee.json").then(r => r.ok ? r.json() : null).then(d => {
+fetch("https://assets.bille.tech/coffee.json").then(r => r.ok ? r.json() : null).then(d => {
   if (!d?.coffees?.length || !(new Date(d.expires) > new Date())) return;
   const section = document.getElementById("coffee");
   for (const c of d.coffees) {
