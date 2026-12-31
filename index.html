@@ -12,8 +12,8 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.25em;paddin
 svg{display:block;width:100%;height:max(clamp(170px,36svh,380px),26vw)}
 @media(min-width:1000px),(min-width:800px) and (orientation:landscape){main{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(3rem,8vw,9rem);align-content:start}h1{grid-column:1/-1}section{margin-top:1.6rem}}
 /* iPhone Duo keeps the page out from under its side controls but paints overflow there, so run the hills past both edges.
-   Matched by its squat closed screen: other phones would scroll or zoom out to the extra width. */
-@supports(-webkit-touch-callout:none){@media(max-device-width:600px) and (min-device-aspect-ratio:3/5){svg{width:calc(100% + 240px);margin-inline:-120px;min-height:210px}}}
+   Matched by its squat closed screen, plus page width because Safari keeps reporting that screen after unfolding: other phones would scroll or zoom out to the extra width. */
+@supports(-webkit-touch-callout:none){@media(max-width:600px) and (max-device-width:600px) and (min-device-aspect-ratio:3/5){svg{width:calc(100% + 240px);margin-inline:-120px;min-height:210px}}}
 /* Other iPhones: carry the hills down behind Safari's address bar. */
 @supports(-webkit-touch-callout:none){@media(max-device-aspect-ratio:3/5) and (orientation:portrait){body{min-height:calc(100lvh + 60px)}}}
 </style></head><body><main><h1>Erik Bille</h1><div><p>I work at Apple in London. Outside work I build small tools, run a home lab and walk up hills.</p>
