@@ -5,13 +5,32 @@ body{min-height:100svh;background:linear-gradient(#b9d3e4,#e6edf0 62%);color:#12
 main{padding:clamp(1.5rem,6vw,5.5rem) clamp(1.25rem,6vw,5.5rem) 2rem;flex:1;position:relative}
 h1{font-size:clamp(3.6rem,13vw,11rem);line-height:.9;letter-spacing:-.045em;font-weight:700;margin-left:-.05em}
 p{max-width:33ch;margin:1.6rem 0 1.8rem;text-wrap:pretty}
+section{margin-top:clamp(2rem,5vw,3.2rem)}h2{font-size:1em;font-weight:700}ul{list-style:none;padding:0}li{max-width:44ch;margin-top:.5rem;text-wrap:pretty}
 nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.25em;padding:.3rem 0}a:hover{color:#0b5c8a}a:focus-visible{outline:3px solid #0b5c8a;outline-offset:4px}
 svg{display:block;width:100%;height:clamp(170px,36svh,380px)}
 </style></head><body><main><h1>Erik Bille</h1><p>I work at Apple in London. Outside work I build small tools, run a home lab and walk up hills.</p>
-<nav aria-label="Links"><a href="https://github.com/erikbille">GitHub</a><a href="https://www.linkedin.com/in/erik-bille">LinkedIn</a></nav></main>
+<nav aria-label="Links"><a href="https://github.com/erikbille">GitHub</a><a href="https://www.linkedin.com/in/erik-bille">LinkedIn</a></nav>
+<section id="coffee" hidden><h2>Coffees I have on the go</h2><ul></ul></section></main>
 <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <path fill="#a3bfd0" d="M0 190 90 150 170 172 300 84 372 122 430 100 560 176 690 118 780 152 910 62 1010 130 1090 104 1200 160V360H0z"/>
 <path fill="#6f94aa" d="M0 232 120 206 220 236 350 160 452 214 540 196 660 244 800 166 890 214 1000 186 1100 226 1200 200V360H0z"/>
 <path fill="#3c647c" d="M0 262 140 284 270 232 400 280 520 252 640 292 770 240 900 286 1040 246 1200 284V360H0z"/>
-<path fill="#12293a" d="M0 326 160 300 330 328 500 304 700 334 880 302 1050 326 1200 308V360H0z"/></svg></body></html>
+<path fill="#12293a" d="M0 326 160 300 330 328 500 304 700 334 880 302 1050 326 1200 308V360H0z"/></svg>
+<script>
+// Written once a week by the bille-now Worker. If it is missing or stale, the list stays hidden.
+fetch("https://now.bille.tech/coffee.json").then(r => r.ok ? r.json() : null).then(d => {
+  if (!d?.coffees?.length || !(new Date(d.expires) > new Date())) return;
+  const section = document.getElementById("coffee");
+  for (const c of d.coffees) {
+    const kind = [c.decaf && "decaf", c.process].filter(Boolean).join(" ");
+    const what = (kind + (c.blend ? " blend" : " coffee")).trim();
+    const notes = new Intl.ListFormat("en-GB").format(c.notes.map(n => n.toLowerCase()));
+    const li = document.createElement("li");
+    li.textContent = [c.name, c.roaster].filter(Boolean).join(" by ") + ", " + (/^[aeiou]/.test(what) ? "an " : "a ") + what
+      + (c.origin ? " from " + c.origin : "") + (notes ? " with notes of " + notes : "") + ".";
+    section.querySelector("ul").append(li);
+  }
+  section.hidden = false;
+}).catch(() => {});
+</script></body></html>
