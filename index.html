@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Erik Bille</title><link rel="canonical" href="https://bille.tech/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b9d3e4'/%3E%3Cpath d='M2 25 12 10l6 8 4-5 8 12z' fill='%2312293a'/%3E%3C/svg%3E"><meta name="description" content="Erik Bille works at Apple in London and builds small tools on the side.">
 <style>
 *{box-sizing:border-box;margin:0}
-html{background:#b9d3e4}
-body{min-height:100svh;background:linear-gradient(#b9d3e4,#e6edf0 62%);color:#12293a;font:500 clamp(1.1rem,1.6vw,1.4rem)/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+html{min-height:100%;background:#b9d3e4 linear-gradient(#b9d3e4,#e6edf0 62%);overflow-x:clip;overflow-clip-margin:120px}
+body{min-height:100svh;color:#12293a;font:500 clamp(1.1rem,1.6vw,1.4rem)/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
 main{--x:clamp(1.25rem,6vw,5.5rem);padding:calc(clamp(1.5rem,6vw,5.5rem) + env(safe-area-inset-top)) calc(var(--x) + env(safe-area-inset-right)) 2rem calc(var(--x) + env(safe-area-inset-left));flex:1;position:relative}
 h1{font-size:clamp(3.6rem,13vw,11rem);line-height:.9;letter-spacing:-.045em;font-weight:700;margin-left:-.05em}
 p{max-width:33ch;margin:1.6rem 0 1.8rem;text-wrap:pretty}
@@ -11,6 +11,11 @@ nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.25em;padding:.3rem 0}a:hover{color:#0b5c8a}a:focus-visible{outline:3px solid #0b5c8a;outline-offset:4px}
 svg{display:block;width:100%;height:max(clamp(170px,36svh,380px),26vw)}
 @media(min-width:1000px),(min-width:800px) and (orientation:landscape){main{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(3rem,8vw,9rem);align-content:start}h1{grid-column:1/-1}section{margin-top:1.6rem}}
+/* iPhone Duo keeps the page out from under its side controls but paints overflow there, so run the hills past both edges.
+   Matched by its squat closed screen: other phones would scroll or zoom out to the extra width. */
+@supports(-webkit-touch-callout:none){@media(max-device-width:600px) and (min-device-aspect-ratio:3/5){svg{width:calc(100% + 240px);margin-inline:-120px;min-height:210px}}}
+/* Other iPhones: carry the hills down behind Safari's address bar. */
+@supports(-webkit-touch-callout:none){@media(max-device-aspect-ratio:3/5) and (orientation:portrait){body{min-height:calc(100lvh + 60px)}}}
 </style></head><body><main><h1>Erik Bille</h1><div><p>I work at Apple in London. Outside work I build small tools, run a home lab and walk up hills.</p>
 <nav aria-label="Links"><a href="https://github.com/erikbille">GitHub</a><a href="https://www.linkedin.com/in/erik-bille">LinkedIn</a></nav></div>
 <section id="coffee" hidden><h2>Coffees I have on the go</h2><ul></ul></section></main>
